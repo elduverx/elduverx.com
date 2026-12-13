@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-12-13",
+  "profile": {
+    "login": "elduverx",
+    "bio": "Mobile and Web Developer!",
+    "location": "Valencia, spain",
+    "since": "2021",
+    "publicRepos": 114,
+    "ownRepos": 81,
+    "hireable": true
+  },
+  "years": [
+    {
+      "year": 2021,
+      "web": 18,
+      "swift": 0,
+      "other": 1
+    },
+    {
+      "year": 2022,
+      "web": 13,
+      "swift": 1,
+      "other": 0
+    },
+    {
+      "year": 2023,
+      "web": 0,
+      "swift": 16,
+      "other": 0
+    },
+    {
+      "year": 2024,
+      "web": 0,
+      "swift": 8,
+      "other": 0
+    },
+    {
+      "year": 2025,
+      "web": 3,
+      "swift": 0,
+      "other": 0
+    },
+    {
+      "year": 2026,
+      "web": 5,
+      "swift": 5,
+      "other": 0
+    }
+  ],
+  "firstSwift": {
+    "name": "movieSearcherIOs",
+    "date": "2022-12-12"
+  },
+  "featured": {
+    "ihostal": {
+      "url": "https://github.com/elduverx/ihostal",
+      "language": "Swift",
+      "created": "2023-12-25",
+      "pushed": "2025-06-03"
+    },
+    "comfortaapp": {
+      "url": "https://github.com/elduverx/comfortaapp",
+      "language": "Swift",
+      "created": "2026-01-25",
+      "pushed": "2026-03-23"
+    },
+    "ArtAcademy": {
+      "url": "https://github.com/elduverx/ArtAcademy",
+      "language": "Swift",
+      "created": "2026-03-04",
+      "pushed": "2026-03-04"
+    },
+    "hazte-viral": {
+      "url": "https://github.com/elduverx/hazte-viral",
+      "language": "Swift",
+      "created": "2026-03-03",
+      "pushed": "2026-12-04"
+    },
+    "teleprompter": {
+      "url": "https://github.com/elduverx/teleprompter",
+      "language": "Swift",
+      "created": "2026-03-03",
+      "pushed": "2026-03-03"
+    }
+  }
+}

@@ -1,166 +1,150 @@
-/* Sección de apps publicadas: rejilla y tarjetas. */
+/* Capítulo de apps: fijado en pantalla mientras el iPhone 3D cambia de app. */
 
-.app-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.app-card {
-  overflow: hidden;
-  border: 1px solid rgba(25, 28, 35, 0.06);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--ink);
-  text-decoration: none;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.app-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 35px rgba(23, 28, 40, 0.09);
-}
-
-.app-art {
+.apps {
   position: relative;
-  display: grid;
-  height: 226px;
-  place-items: center;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: calc(var(--pad) + 70px) var(--pad) var(--pad);
+}
+
+html.js .apps {
+  height: 100svh;
+  min-height: 0;
   overflow: hidden;
 }
 
-.app-card-mint .app-art { background: #e3f0e9; }
-.app-card-lavender .app-art { background: #ece9fa; }
-.app-card-sky .app-art { background: #e9edf5; }
-.app-card-rose .app-art { background: #f4e8ed; }
-
-.app-art img {
-  width: auto;
-  max-width: 78%;
-  height: 194px;
-  object-fit: contain;
-  transition: transform 240ms ease;
-}
-
-.app-card:hover .app-art img {
-  transform: scale(1.035);
-}
-
-.app-art-link {
+/* Resplandor del color de la app activa */
+.apps::before {
+  content: "";
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 29px;
-  height: 29px;
-  border-color: rgba(30, 34, 43, 0.08);
-  background: rgba(255, 255, 255, 0.8);
-  color: #282c34;
+  inset: 0;
+  background: radial-gradient(
+    52% 62% at 76% 52%,
+    color-mix(in srgb, var(--glow) 24%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+  transition: background 0.6s;
 }
 
-.app-card-copy {
-  padding: 17px 16px 18px;
+.apps-head,
+.apps-panels,
+.apps-foot {
+  position: relative;
 }
 
-.app-title-row {
+.apps-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 8px;
 }
 
-.app-title-row h3 {
-  margin: 0;
-  color: #20232a;
-  font-size: 16px;
-  font-weight: 650;
-  letter-spacing: -0.04em;
+.apps-count {
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
 }
 
-.get-button {
-  padding: 5px 10px;
-  border-radius: 3px;
-  background: #ffe0d6;
-  color: #b83e26;
-  font-size: 9px;
-  font-weight: 650;
+.apps-count b {
+  color: var(--fg);
+  font-weight: 500;
 }
 
-.app-card-copy p {
-  min-height: 44px;
-  margin: 8px 0 0;
-  color: #777c87;
-  font-size: 10px;
-  line-height: 1.6;
+.apps-panels {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.section-footnote {
+.app-panel {
+  display: grid;
+  max-width: 32rem;
+  justify-items: start;
+  gap: 20px;
+  padding-bottom: clamp(36px, 9vh, 96px);
+}
+
+.app-panel + .app-panel {
+  margin-top: 60px;
+}
+
+html.js .app-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin-top: 0;
+}
+
+.app-index {
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-name {
+  font-size: clamp(3rem, 7.6vw, 8.6rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.app-desc {
+  max-width: 30ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.apps-foot {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin: 24px 0 0;
-  color: #858a94;
-  font-size: 10px;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 
-.section-footnote svg {
-  color: #5e6572;
+.apps-ticks {
+  display: flex;
+  gap: 6px;
 }
 
-@media (max-width: 850px) {
-  .app-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.apps-ticks i {
+  width: 34px;
+  height: 2px;
+  background: var(--line);
+  transition: background 0.4s;
 }
 
-@media (max-width: 600px) {
-  .app-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+.apps-ticks i.on {
+  background: var(--lime);
+}
+
+@media (max-width: 899px) {
+  .apps::before {
+    background: radial-gradient(
+      80% 40% at 50% 30%,
+      color-mix(in srgb, var(--glow) 24%, transparent),
+      transparent 75%
+    );
   }
 
-  .app-card {
-    display: grid;
-    min-height: 182px;
-    grid-template-columns: 37% 1fr;
+  .app-panel {
+    max-width: none;
+    gap: 14px;
+    padding-bottom: 28px;
   }
 
-  .app-art {
-    height: 100%;
-    min-height: 182px;
+  .app-name {
+    font-size: clamp(3rem, 15vw, 5.6rem);
   }
 
-  .app-art img {
-    max-width: 84%;
-    height: 160px;
-  }
-
-  .app-art-link {
-    right: 8px;
-    bottom: 8px;
-    width: 25px;
-    height: 25px;
-  }
-
-  .app-card-copy {
-    align-self: center;
-    padding: 15px 13px;
-  }
-
-  .app-title-row h3 {
-    font-size: 15px;
-  }
-
-  .app-card-copy p {
-    min-height: 0;
-    font-size: 9px;
-  }
-
-  .section-footnote {
-    align-items: flex-start;
-    justify-content: flex-start;
-    font-size: 9px;
-    line-height: 1.6;
+  .app-desc {
+    max-width: 34ch;
+    font-size: 0.98rem;
   }
 }

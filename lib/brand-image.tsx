@@ -3,13 +3,14 @@
  * Apple e imagen Open Graph). Satori solo admite estilos inline.
  */
 export const brandColors = {
-  ink: "#1d1b18",
-  paper: "#f5f2e9",
+  ink: "#0a0a09",
+  cream: "#f2efe6",
+  muted: "#8f8b7f",
   lime: "#d7ed70",
-  accent: "#e34f32",
+  orange: "#ff5a36",
 };
 
-/** Círculo lima con las iniciales, igual que `.brand-mark` de la web. */
+/** Círculo lima con las iniciales sobre fondo oscuro, igual que la marca de la web. */
 export function BrandMarkImage({ size }: { size: number }) {
   return (
     <div
@@ -19,21 +20,20 @@ export function BrandMarkImage({ size }: { size: number }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: brandColors.paper,
+        background: brandColors.ink,
       }}
     >
       <div
         style={{
-          width: size * 0.92,
-          height: size * 0.92,
+          width: size * 0.88,
+          height: size * 0.88,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           borderRadius: "50%",
-          border: `${Math.max(1, Math.round(size / 28))}px solid ${brandColors.ink}`,
           background: brandColors.lime,
           color: brandColors.ink,
-          fontSize: size * 0.42,
+          fontSize: size * 0.4,
           fontWeight: 700,
           letterSpacing: -size * 0.02,
         }}

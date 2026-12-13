@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 import { site } from "@/content/site";
 import { Brand } from "./Brand";
@@ -15,8 +14,9 @@ export function SiteHeader() {
           </Link>
         ))}
       </nav>
-      <Link className="header-contact" href="/#contacto">
-        Hablemos <ArrowUpRight size={15} aria-hidden="true" />
+      <Link className="header-cta" href="/#contacto">
+        {site.available && <i className="pulse" aria-hidden="true" />}
+        Hablemos
       </Link>
     </header>
   );

@@ -1,0 +1,138 @@
+/* Capítulos "Antes" y "Código": titular fijo a la izquierda y lista de filas a la derecha. */
+
+.web,
+.code {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 110px);
+  padding: clamp(120px, 22vh, 260px) var(--pad) clamp(60px, 10vh, 140px);
+}
+
+.web-intro {
+  position: sticky;
+  top: 18vh;
+  display: flex;
+  align-self: start;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.web-intro .display {
+  font-size: clamp(3rem, 6.6vw, 8rem);
+}
+
+.rows {
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr) auto 24px;
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
+  padding: clamp(22px, 3vh, 34px) 0;
+  border-top: 1px solid var(--line);
+  transition: padding 0.5s var(--ease);
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--pad) * -0.4);
+  background: linear-gradient(90deg, rgba(215, 237, 112, 0.1), transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.row:hover::before {
+  opacity: 1;
+}
+
+.row:hover {
+  padding-left: clamp(8px, 1.2vw, 20px);
+}
+
+.row-num {
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+}
+
+.row-main {
+  display: grid;
+  gap: 8px;
+}
+
+.row-name {
+  font-size: clamp(1.35rem, 2.5vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  transition: color 0.3s;
+}
+
+.row:hover .row-name {
+  color: var(--lime);
+}
+
+.row-desc {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.row-meta {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+.row-domain {
+  color: var(--fg);
+}
+
+.row-arrow {
+  color: var(--muted);
+  transition: transform 0.4s var(--ease), color 0.3s;
+}
+
+.row:hover .row-arrow {
+  color: var(--lime);
+  transform: translate(4px, -4px);
+}
+
+@media (max-width: 899px) {
+  .web,
+  .code {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .web-intro {
+    position: static;
+  }
+
+  .row {
+    grid-template-columns: 3ch minmax(0, 1fr) 22px;
+  }
+
+  .row-meta {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .row-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

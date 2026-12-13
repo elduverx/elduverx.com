@@ -1,75 +1,58 @@
-/* Bloque final de contacto. */
+/* Cierre: las partículas forman "DM" arriba y el contacto queda abajo. */
 
-.contact-section {
-  position: relative;
+.contact {
   display: flex;
-  min-height: 356px;
-  flex-direction: column;
+  min-height: 100svh;
+  align-items: flex-end;
+  padding: clamp(100px, 16vh, 200px) var(--pad) clamp(60px, 10vh, 120px);
+}
+
+.contact-inner {
+  display: grid;
+  width: 100%;
+  justify-items: start;
+  gap: clamp(18px, 3vh, 30px);
+}
+
+.contact .display {
+  font-size: clamp(3rem, min(6.6vw, 11vh), 7.8rem);
+}
+
+.mail {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 55px 25px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
-  text-align: center;
-  isolation: isolate;
+  gap: 0.4em;
+  padding-bottom: 0.1em;
+  border-bottom: 2px solid var(--lime);
+  font-size: clamp(1.25rem, 3.4vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  transition: color 0.3s;
 }
 
-.contact-orb {
-  position: absolute;
-  z-index: -1;
-  top: -130px;
-  left: 50%;
-  width: 380px;
-  height: 260px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  border: 1px solid rgba(29, 27, 24, 0.25);
-  background: rgba(215, 237, 112, 0.55);
-  filter: blur(1px);
+.mail:hover {
+  color: var(--lime);
 }
 
-.contact-section .eyebrow {
-  color: #4e291f;
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.contact-section h2 {
-  color: #fff;
-  font-size: clamp(37px, 4.6vw, 54px);
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.contact-section h2 span {
-  color: #f5e8c1;
-}
-
-.contact-section > p:not(.eyebrow) {
-  margin: 15px 0 22px;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 11px;
-}
-
-.button-light {
-  background: var(--paper);
-  color: #1c2028;
-}
-
-.button-light:hover {
-  background: #fffaf0;
-}
-
-@media (max-width: 600px) {
-  .contact-section {
-    min-height: 335px;
-    padding-inline: 16px;
-  }
-
-  .contact-section h2 {
-    font-size: 41px;
-  }
-
-  .contact-section > p:not(.eyebrow) {
-    max-width: 300px;
-    line-height: 1.6;
+@media (max-width: 599px) {
+  .mail {
+    font-size: clamp(1.05rem, 5.4vw, 1.5rem);
   }
 }

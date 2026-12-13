@@ -1,4 +1,5 @@
-export const skills = [
+/** Herramientas de ahora (nativo Apple) y de antes (web). */
+export const skillsNow = [
   "Swift",
   "SwiftUI",
   "SwiftData",
@@ -7,12 +8,6 @@ export const skills = [
   "RealityKit",
   "SpriteKit",
   "StoreKit 2",
-  "GitHub",
 ] as const;
 
-/** Resumen de la franja bajo la portada. */
-export const facts = [
-  { value: "Swift", label: "apps nativas para Apple" },
-  { value: "4 plataformas", label: "iPhone · iPad · Watch · Vision Pro" },
-  { value: "De idea a producto", label: "diseño, código y publicación" },
-] as const;
+export const skillsBefore = ["React", "Next.js", "TypeScript", "Tailwind", "GSAP", "Three.js"] as const;

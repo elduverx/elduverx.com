@@ -1,10 +1,16 @@
-/* Paleta y valores de diseño compartidos. */
+/* Paleta y medidas compartidas. */
 
 :root {
-  --ink: #1d1b18;
-  --paper: #f5f2e9;
-  --line: #dcd7ca;
-  --accent: #e34f32;
-  --accent-dark: #c94128;
+  --bg: #0a0a09;
+  --fg: #f2efe6;
+  --muted: #8f8b7f;
+  --line: rgba(242, 239, 230, 0.13);
   --lime: #d7ed70;
+  --orange: #ff5a36;
+
+  --pad: clamp(20px, 4.2vw, 72px);
+  --ease: cubic-bezier(0.22, 0.9, 0.28, 1);
+
+  /* Color de la app que se muestra en el capítulo de apps (lo cambia GSAP). */
+  --glow: #d7ed70;
 }

@@ -1,13 +1,13 @@
-export type AppTone = "mint" | "lavender" | "sky" | "rose";
-
 export interface AppEntry {
   id: string;
   title: string;
   category: string;
   description: string;
+  /** Icono cuadrado de la app. */
   image: string;
   link: string;
-  tone: AppTone;
+  /** Colores de la pantalla de inicio que se dibuja en el iPhone 3D. */
+  screen: { base: string; glow: string };
 }
 
 /** Apps publicadas en la App Store. */
@@ -19,7 +19,7 @@ export const apps: AppEntry[] = [
     description: "Rutinas y progreso en el gimnasio, con entrenamientos también desde el Apple Watch.",
     image: "/apps/kova-fit-icon.jpg",
     link: "https://apps.apple.com/es/app/kova-fit-gimnasio-ia-y-watch/id6761272248",
-    tone: "mint",
+    screen: { base: "#0d0705", glow: "#e2561a" },
   },
   {
     id: "chispa",
@@ -28,7 +28,7 @@ export const apps: AppEntry[] = [
     description: "Una mascota virtual para cuidar, jugar y llevar contigo en la muñeca.",
     image: "/apps/chispa-icon.jpg",
     link: "https://apps.apple.com/es/app/chispa-mascota-del-reloj/id6838738848",
-    tone: "lavender",
+    screen: { base: "#0b1220", glow: "#3fa7c9" },
   },
   {
     id: "duvy",
@@ -37,7 +37,7 @@ export const apps: AppEntry[] = [
     description: "Una forma sencilla de controlar cobros pendientes, gastos y ahorro.",
     image: "/apps/duvy-icon.jpg",
     link: "https://apps.apple.com/es/app/duvy/id6759988380",
-    tone: "sky",
+    screen: { base: "#070d1c", glow: "#3d6bff" },
   },
   {
     id: "hazte-viral",
@@ -46,18 +46,6 @@ export const apps: AppEntry[] = [
     description: "Analiza vídeos con IA y convierte ideas en guiones listos para grabar.",
     image: "/apps/hazte-viral-icon.jpg",
     link: "https://apps.apple.com/es/app/hazte-viral/id6757550253",
-    tone: "rose",
+    screen: { base: "#170720", glow: "#e0359b" },
   },
 ];
-
-const kovaFit = apps.find((app) => app.id === "kova-fit")!;
-
-/** App destacada en la portada. */
-export const spotlight = {
-  name: kovaFit.title,
-  kicker: "SALUD · IPHONE + APPLE WATCH",
-  tagline: "Tu gimnasio, también en la muñeca.",
-  poster: "/apps/kova-fit-poster.jpg",
-  posterAlt: "Kova Fit, app de entrenamiento para iPhone y Apple Watch",
-  link: kovaFit.link,
-};

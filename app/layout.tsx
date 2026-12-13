@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 
 import "@/styles/index.css";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { site } from "@/content/site";
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -37,21 +43,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f2e9",
+  themeColor: "#0a0a09",
+  colorScheme: "dark",
 };
+
+/**
+ * Marca la página como "con JS" antes de pintar para que el cargador tape la
+ * pantalla desde el primer fotograma. Si la animación no arranca, a los 9 s se
+ * quita la marca y la web queda utilizable. Con "reducir movimiento" no se activa.
+ */
+const bootScript = `(function(){var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js","loading");setTimeout(function(){if(!d.dataset.motion){d.classList.remove("js","loading")}},9000)})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
-      <body className={inter.className}>
-        <div className="site">
-          <div className="shell">
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-          </div>
-        </div>
-      </body>
+    <html
+      lang="es"
+      className={`${sans.variable} ${mono.variable} ${serif.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

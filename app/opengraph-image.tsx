@@ -18,8 +18,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: brandColors.paper,
-          color: brandColors.ink,
+          background: brandColors.ink,
+          color: brandColors.cream,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
@@ -31,8 +31,8 @@ export default function OpengraphImage() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: 32,
-              border: `3px solid ${brandColors.ink}`,
               background: brandColors.lime,
+              color: brandColors.ink,
               fontSize: 26,
               fontWeight: 700,
             }}
@@ -44,7 +44,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.02, letterSpacing: -4 }}>
-            Apps iOS y
+            Empecé en la web.
           </div>
           <div
             style={{
@@ -52,15 +52,15 @@ export default function OpengraphImage() {
               fontWeight: 700,
               lineHeight: 1.02,
               letterSpacing: -4,
-              color: brandColors.accent,
+              color: brandColors.lime,
             }}
           >
-            productos digitales.
+            Hoy hago apps.
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>
-          <div>Swift · SwiftUI · Apple Watch · Vision Pro</div>
+          <div style={{ color: brandColors.muted }}>Swift · SwiftUI · Apple Watch · Vision Pro</div>
           <div style={{ fontWeight: 700 }}>{site.url.replace(/^https?:\/\//, "")}</div>
         </div>
       </div>

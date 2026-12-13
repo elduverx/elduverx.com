@@ -1,0 +1,326 @@
+/* Elementos comunes: cabecera, pie, cargador, cursor, botones y titulares. */
+
+/* --- Cabecera ------------------------------------------------------------ */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px var(--pad) 40px;
+  background: linear-gradient(rgba(10, 10, 9, 0.97) 45%, rgba(10, 10, 9, 0));
+  pointer-events: none;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #0a0a09;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.main-nav {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  gap: 30px;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.main-nav a {
+  transition: color 0.25s;
+}
+
+.main-nav a:hover {
+  color: var(--fg);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.65em 1.15em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 10, 9, 0.45);
+  backdrop-filter: blur(10px);
+  font-size: 0.85rem;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.header-cta:hover {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: #0a0a09;
+}
+
+.pulse,
+.status i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: pulse 2.2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(215, 237, 112, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(215, 237, 112, 0);
+  }
+}
+
+.header-cta:hover .pulse {
+  background: #0a0a09;
+}
+
+/* --- Pie ----------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: 28px var(--pad);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 22px;
+}
+
+.site-footer a:hover {
+  color: var(--fg);
+}
+
+/* --- Cargador ------------------------------------------------------------ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  place-items: center;
+  background: var(--bg);
+}
+
+html.js .loader {
+  display: grid;
+}
+
+.loader-mark {
+  display: grid;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #0a0a09;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.loader-count {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(2.4rem, 8vw, 7rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.loader-count b {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* --- Progreso y cursor --------------------------------------------------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  height: 2px;
+  pointer-events: none;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 150;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgba(215, 237, 112, 0.75);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, width 0.3s, height 0.3s, margin 0.3s, background 0.3s;
+}
+
+.cursor.show {
+  opacity: 1;
+}
+
+.cursor.hot {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  background: rgba(215, 237, 112, 0.12);
+}
+
+/* --- Botones y enlaces --------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.95em 1.5em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.btn-lime {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: #0a0a09;
+}
+
+.btn-lime:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+
+.btn-ghost:hover {
+  border-color: var(--fg);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.text-link:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+/* --- Titulares y etiquetas ---------------------------------------------- */
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chapter span {
+  color: var(--lime);
+}
+
+.chapter span::after {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  margin-left: 0.9em;
+  vertical-align: middle;
+  background: var(--line);
+}
+
+.display {
+  font-size: clamp(3rem, 8.4vw, 9.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+
+.display em {
+  color: var(--lime);
+  font-size: 1.06em;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.line {
+  display: block;
+  padding: 0 0.06em 0.1em 0;
+  margin-bottom: -0.1em;
+  overflow: hidden;
+}
+
+.line-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (max-width: 1100px) {
+  .main-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand span:last-child {
+    display: none;
+  }
+}

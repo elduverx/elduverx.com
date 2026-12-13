@@ -1,0 +1,135 @@
+/* "El salto": texto + gráfico de repositorios por año mientras la ventana se vuelve iPhone. */
+
+.leap {
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  padding: calc(var(--pad) + 44px) var(--pad) var(--pad);
+}
+
+.leap-inner {
+  display: grid;
+  gap: clamp(12px, 2.4vh, 36px);
+  max-width: min(60rem, 58vw);
+}
+
+.leap-text {
+  font-size: clamp(1.35rem, min(3.2vw, 5.2vh), 3.3rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.leap-text em {
+  color: var(--lime);
+  font-size: 1.06em;
+  letter-spacing: -0.02em;
+}
+
+.chart {
+  --sq: clamp(6px, 1.35vh, 14px);
+  --gap: 3px;
+  display: grid;
+  gap: 12px;
+}
+
+.chart-cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 4.4rem));
+  align-items: end;
+  gap: clamp(8px, 1.6vw, 22px);
+}
+
+.chart-col {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.chart-stack {
+  display: flex;
+  height: calc(var(--rows) * var(--sq) + (var(--rows) - 1) * var(--gap));
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: var(--gap);
+}
+
+.sq {
+  display: block;
+  width: var(--sq);
+  height: var(--sq);
+  border-radius: 2px;
+}
+
+.sq-web {
+  background: var(--fg);
+}
+
+.sq-swift {
+  background: var(--lime);
+  box-shadow: 0 0 10px rgba(215, 237, 112, 0.45);
+}
+
+.sq-other {
+  background: #5b584f;
+}
+
+.chart-year {
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+}
+
+.chart-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.legend {
+  display: inline-flex;
+  gap: 18px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend .sq {
+  width: 10px;
+  height: 10px;
+}
+
+.chart-note b {
+  color: var(--lime);
+  font-weight: 500;
+}
+
+.chart-source a {
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 899px) {
+  .leap-inner {
+    max-width: none;
+  }
+
+  .leap-text {
+    font-size: clamp(1.35rem, 5.6vw, 2rem);
+  }
+
+  .chart {
+    --sq: clamp(7px, 1.3vh, 12px);
+  }
+
+  .chart-cols {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
