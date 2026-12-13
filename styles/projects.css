@@ -1,0 +1,130 @@
+/* Sección de proyectos destacados. */
+
+.projects-section {
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(25, 28, 35, 0.07);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+
+.project-image {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #f0f1f3;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-copy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+}
+
+.project-copy h3 {
+  margin: 6px 0 0;
+  color: #20232a;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.project-copy p {
+  max-width: 52%;
+  margin: 0;
+  color: #7c818b;
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.project-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 16px;
+}
+
+.project-tech-list span {
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: #eee9dc;
+  color: #656b76;
+  font-size: 8px;
+  font-weight: 550;
+}
+
+/* .projects-section lleva padding-top propio, pero en pantallas pequeñas
+   recupera el espaciado de .content-section (como hacía la hoja original). */
+@media (max-width: 850px) {
+  .projects-section {
+    padding-top: 86px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project:last-child {
+    grid-column: span 2;
+  }
+
+  .project-image {
+    height: 230px;
+  }
+
+  .project-copy p {
+    max-width: 55%;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding-top: 72px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .project:last-child {
+    grid-column: auto;
+  }
+
+  .project-image {
+    height: 195px;
+  }
+
+  .project-copy {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .project-copy p {
+    max-width: none;
+    text-align: left;
+  }
+}

@@ -1,0 +1,75 @@
+/* Bloque final de contacto. */
+
+.contact-section {
+  position: relative;
+  display: flex;
+  min-height: 356px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 55px 25px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  isolation: isolate;
+}
+
+.contact-orb {
+  position: absolute;
+  z-index: -1;
+  top: -130px;
+  left: 50%;
+  width: 380px;
+  height: 260px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(29, 27, 24, 0.25);
+  background: rgba(215, 237, 112, 0.55);
+  filter: blur(1px);
+}
+
+.contact-section .eyebrow {
+  color: #4e291f;
+}
+
+.contact-section h2 {
+  color: #fff;
+  font-size: clamp(37px, 4.6vw, 54px);
+}
+
+.contact-section h2 span {
+  color: #f5e8c1;
+}
+
+.contact-section > p:not(.eyebrow) {
+  margin: 15px 0 22px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 11px;
+}
+
+.button-light {
+  background: var(--paper);
+  color: #1c2028;
+}
+
+.button-light:hover {
+  background: #fffaf0;
+}
+
+@media (max-width: 600px) {
+  .contact-section {
+    min-height: 335px;
+    padding-inline: 16px;
+  }
+
+  .contact-section h2 {
+    font-size: 41px;
+  }
+
+  .contact-section > p:not(.eyebrow) {
+    max-width: 300px;
+    line-height: 1.6;
+  }
+}

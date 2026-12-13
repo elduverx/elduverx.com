@@ -1,0 +1,57 @@
+/* Franja de resumen bajo la portada. */
+
+.quick-facts {
+  display: grid;
+  min-height: 102px;
+  grid-template-columns: 1fr 1.15fr 1.55fr auto;
+  align-items: center;
+  gap: 26px;
+  padding: 22px 38px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fact-number {
+  color: #23262e;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+
+.fact-label {
+  color: #858a94;
+  font-size: 10px;
+}
+
+@media (max-width: 850px) {
+  .quick-facts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 24px 18px;
+  }
+
+  .facts-link {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .quick-facts {
+    gap: 22px 12px;
+    padding: 22px 8px;
+  }
+
+  .fact-number {
+    font-size: 16px;
+  }
+
+  .fact-label {
+    font-size: 9px;
+  }
+}

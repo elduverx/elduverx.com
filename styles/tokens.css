@@ -1,0 +1,10 @@
+/* Paleta y valores de diseño compartidos. */
+
+:root {
+  --ink: #1d1b18;
+  --paper: #f5f2e9;
+  --line: #dcd7ca;
+  --accent: #e34f32;
+  --accent-dark: #c94128;
+  --lime: #d7ed70;
+}

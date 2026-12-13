@@ -1,0 +1,15 @@
+/* Punto de entrada de los estilos. El orden importa: la cascada va de lo general a lo concreto. */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./ui.css";
+@import "./layout.css";
+@import "./hero.css";
+@import "./facts.css";
+@import "./section.css";
+@import "./apps.css";
+@import "./projects.css";
+@import "./about.css";
+@import "./contact.css";
+@import "./legal.css";
+@import "./not-found.css";
