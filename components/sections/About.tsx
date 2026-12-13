@@ -1,4 +1,5 @@
 import { skillsBefore, skillsNow } from "@/content/skills";
+import { CvDownload } from "@/components/ui/CvDownload";
 
 function MarqueeRow({ label, items, dir }: { label: string; items: readonly string[]; dir: 1 | -1 }) {
   return (
@@ -22,7 +23,7 @@ export function About() {
   return (
     <section className="about" id="sobre-mi">
       <p className="chapter" data-reveal>
-        <span>06</span> Quién
+        <span>07</span> Quién
       </p>
 
       <p className="about-text" data-words>
@@ -30,6 +31,8 @@ export function About() {
         clientes: me gusta llevar cada idea de principio a fin, cuidar los detalles y aprovechar
         bien cada plataforma. Y cuando el proyecto pide web, la sigo haciendo.
       </p>
+
+      <CvDownload />
 
       <div className="marquees">
         <p className="sr-only">

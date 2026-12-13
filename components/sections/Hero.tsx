@@ -1,6 +1,8 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 
 import { site } from "@/content/site";
+import { storeApps } from "@/content/store";
+import { cvFiles } from "@/content/cv";
 import { GithubIcon } from "@/components/ui/GithubIcon";
 import { Line } from "@/components/ui/Line";
 
@@ -35,11 +37,22 @@ export function Hero() {
             <a className="btn btn-ghost" href={site.links.github} target="_blank" rel="noreferrer" data-magnetic>
               <GithubIcon /> GitHub
             </a>
+            <a
+              className="btn btn-ghost"
+              href={cvFiles[0].href}
+              download={cvFiles[0].download}
+              data-magnetic
+            >
+              <Download size={16} aria-hidden="true" /> CV
+            </a>
           </div>
         </div>
 
         <div className="hero-meta" data-intro>
           <span>{site.location}</span>
+          <a className="hero-count" href="#catalogo">
+            {storeApps.length} apps en la App Store
+          </a>
           <span>Swift · SwiftUI · watchOS · visionOS</span>
           <span className="scroll-cue">
             Scroll <i />

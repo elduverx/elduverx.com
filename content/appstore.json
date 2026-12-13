@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-13",
+  "developer": {
+    "name": "Duverney Muriel",
+    "id": "1861505676",
+    "url": "https://apps.apple.com/es/developer/duverney-muriel/id1861505676"
+  },
+  "apps": [
+    {
+      "id": "6843785993",
+      "name": "Drawtime: Wrist Shot Timer",
+      "category": "Sports",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/drawtime-wrist-shot-timer/id6843785993",
+      "released": "2026-12-07",
+      "version": "1.0"
+    },
+    {
+      "id": "6843786123",
+      "name": "Backswing: Golf Swing Tempo",
+      "category": "Sports",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/backswing-golf-swing-tempo/id6843786123",
+      "released": "2026-12-07",
+      "version": "1.0"
+    },
+    {
+      "id": "6843785908",
+      "name": "Beatwrist: Haptic Metronome",
+      "category": "Music",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/beatwrist-haptic-metronome/id6843785908",
+      "released": "2026-12-06",
+      "version": "1.0"
+    },
+    {
+      "id": "6843492232",
+      "name": "WareTrack: 3D Warehouse Scan",
+      "category": "Business",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/waretrack-3d-warehouse-scan/id6843492232",
+      "released": "2026-12-06",
+      "version": "1.0"
+    },
+    {
+      "id": "6840683652",
+      "name": "Segunda Nota: notas de voz",
+      "category": "Productivity",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/segunda-nota-notas-de-voz/id6840683652",
+      "released": "2026-11-30",
+      "version": "1.0.2"
+    },
+    {
+      "id": "6840631866",
+      "name": "ObraProof: Partes de Trabajo",
+      "category": "Productivity",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/obraproof-partes-de-trabajo/id6840631866",
+      "released": "2026-11-30",
+      "version": "1.0.1"
+    },
+    {
+      "id": "6840515457",
+      "name": "Mover Scan: Moving Estimates",
+      "category": "Business",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/mover-scan-moving-estimates/id6840515457",
+      "released": "2026-11-30",
+      "version": "1.0.2"
+    },
+    {
+      "id": "6838738848",
+      "name": "Chispa: mascota del reloj",
+      "category": "Games",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/chispa-mascota-del-reloj/id6838738848",
+      "released": "2026-11-25",
+      "version": "1.0.2"
+    },
+    {
+      "id": "6803968773",
+      "name": "Comforta - Traslados Valencia",
+      "category": "Travel",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/comforta-traslados-valencia/id6803968773",
+      "released": "2026-11-09",
+      "version": "1.1"
+    },
+    {
+      "id": "6823958219",
+      "name": "Horde Neón: Survivor Roguelite",
+      "category": "Games",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/horde-ne%C3%B3n-survivor-roguelite/id6823958219",
+      "released": "2026-10-28",
+      "version": "1.0.2"
+    },
+    {
+      "id": "6804655297",
+      "name": "Tipson Scan: Gastos y Facturas",
+      "category": "Finance",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/tipson-scan-gastos-y-facturas/id6804655297",
+      "released": "2026-08-28",
+      "version": "1.3"
+    },
+    {
+      "id": "6762443596",
+      "name": "DuviTricky",
+      "category": "Games",
+      "price": "1,99 €",
+      "url": "https://apps.apple.com/es/app/duvitricky/id6762443596",
+      "released": "2026-04-17",
+      "version": "1.0"
+    },
+    {
+      "id": "6759974451",
+      "name": "TelePrompter Duvi",
+      "category": "Photo & Video",
+      "price": "2,99 €",
+      "url": "https://apps.apple.com/es/app/teleprompter-duvi/id6759974451",
+      "released": "2026-04-14",
+      "version": "1.1"
+    },
+    {
+      "id": "6761272248",
+      "name": "Kova Fit: Gimnasio, IA y Watch",
+      "category": "Health & Fitness",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/kova-fit-gimnasio-ia-y-watch/id6761272248",
+      "released": "2026-03-31",
+      "version": "1.9"
+    },
+    {
+      "id": "6757550253",
+      "name": "Hazte Viral",
+      "category": "Photo & Video",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/hazte-viral/id6757550253",
+      "released": "2026-03-09",
+      "version": "1.13"
+    },
+    {
+      "id": "6759988380",
+      "name": "Duvy",
+      "category": "Business",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/duvy/id6759988380",
+      "released": "2026-03-05",
+      "version": "1.5.2"
+    },
+    {
+      "id": "6759111790",
+      "name": "Ordenate",
+      "category": "Lifestyle",
+      "price": "Gratis",
+      "url": "https://apps.apple.com/es/app/ordenate/id6759111790",
+      "released": "2026-02-16",
+      "version": "1.0"
+    }
+  ]
+}

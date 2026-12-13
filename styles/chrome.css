@@ -324,3 +324,14 @@ html.js .loader {
     display: none;
   }
 }
+
+/* --- Descarga del CV ----------------------------------------------------- */
+.cv-size {
+  padding-left: 0.7em;
+  margin-left: 0.2em;
+  border-left: 1px solid currentColor;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}

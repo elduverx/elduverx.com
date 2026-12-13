@@ -136,3 +136,13 @@
     display: none;
   }
 }
+
+.hero-count {
+  color: var(--lime);
+  border-bottom: 1px solid rgba(215, 237, 112, 0.35);
+  transition: border-color 0.3s;
+}
+
+.hero-count:hover {
+  border-color: var(--lime);
+}

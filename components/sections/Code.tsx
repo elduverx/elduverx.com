@@ -10,7 +10,7 @@ export function Code() {
     <section className="code" id="codigo">
       <div className="web-intro">
         <p className="chapter" data-reveal>
-          <span>05</span> Código abierto
+          <span>06</span> Código abierto
         </p>
         <h2 className="display" data-lines>
           <Line>Lo que se</Line>

@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Motion } from "@/components/motion/Motion";
 import { About } from "@/components/sections/About";
 import { Apps } from "@/components/sections/Apps";
+import { Catalog } from "@/components/sections/Catalog";
 import { Code } from "@/components/sections/Code";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
@@ -23,6 +24,7 @@ export default function Home() {
         <WebChapter />
         <Leap />
         <Apps />
+        <Catalog />
         <Projects />
         <Code />
         <About />

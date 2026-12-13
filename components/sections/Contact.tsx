@@ -1,12 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { site } from "@/content/site";
+import { CvDownload } from "@/components/ui/CvDownload";
 import { Line } from "@/components/ui/Line";
 
 const socials = [
   { label: "GitHub", href: site.links.github },
   { label: "LinkedIn", href: site.links.linkedin },
-  { label: "App Store", href: site.links.appStore },
+  { label: "Perfil en Apple", href: site.links.appStore },
 ];
 
 export function Contact() {
@@ -14,7 +15,7 @@ export function Contact() {
     <section className="contact" id="contacto">
       <div className="contact-inner">
         <p className="chapter" data-reveal>
-          <span>07</span> Hablemos
+          <span>08</span> Hablemos
         </p>
         <h2 className="display" data-lines>
           <Line>Hagamos algo</Line>
@@ -30,6 +31,10 @@ export function Contact() {
           {site.email}
           <ArrowUpRight size={34} aria-hidden="true" />
         </a>
+
+        <div className="socials" data-reveal>
+          <CvDownload variant="inline" />
+        </div>
 
         <ul className="socials" data-reveal>
           {socials.map((social) => (

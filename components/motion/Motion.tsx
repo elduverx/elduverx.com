@@ -205,7 +205,7 @@ export function Motion() {
         travel("#web", poses.hero, poses.web, "top bottom", "top 15%");
         travel("#salto", poses.web, poses.leap);
         travel("#apps", poses.leap, poses.apps, "top bottom", "top top", isDesktop ? {} : { phone: 1 }, isDesktop ? {} : { phone: 0 });
-        travel("#proyectos", poses.apps, poses.hidden, "top bottom", "top 35%", { phone: 0 }, { phone: 1 });
+        travel("#catalogo", poses.apps, poses.hidden, "top bottom", "top 35%", { phone: 0 }, { phone: 1 });
         travel("#contacto", poses.hidden, poses.contact, "top 95%", "top 30%", { stage: 3 }, { stage: 2 });
       });
 

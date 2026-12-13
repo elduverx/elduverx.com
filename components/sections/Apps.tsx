@@ -1,7 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 import { apps } from "@/content/apps";
-import { site } from "@/content/site";
+import { storeApps } from "@/content/store";
 
 export function Apps() {
   const total = String(apps.length).padStart(2, "0");
@@ -40,8 +40,8 @@ export function Apps() {
             <i key={app.id} data-app-tick />
           ))}
         </span>
-        <a className="text-link" href={site.links.appStore} target="_blank" rel="noreferrer">
-          Todas mis apps en la App Store <ArrowUpRight size={15} aria-hidden="true" />
+        <a className="text-link" href="#catalogo">
+          Ver las {storeApps.length} apps <ArrowDown size={15} aria-hidden="true" />
         </a>
       </div>
     </section>

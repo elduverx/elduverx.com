@@ -9,8 +9,7 @@ export function Leap() {
         </p>
         <p className="leap-text" data-leap-text>
           Me importa tanto el <em>cómo funciona</em> como el <em>cómo se siente</em>. Y eso se
-          aprende en la mano: en diciembre de 2022 escribí mi primera app en Swift y desde entonces
-          lo nativo es mi terreno.
+          aprende en la mano: por eso me pasé a lo nativo, y hoy lo mío es Swift.
         </p>
         <MigrationChart />
       </div>

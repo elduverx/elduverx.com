@@ -1,0 +1,136 @@
+/* Catálogo completo de la App Store. */
+
+.catalog {
+  padding: clamp(110px, 18vh, 220px) var(--pad) clamp(60px, 10vh, 120px);
+}
+
+.catalog-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: end;
+  gap: 40px;
+  margin-bottom: clamp(40px, 7vh, 90px);
+}
+
+.catalog .display {
+  margin-top: 28px;
+  font-size: clamp(3rem, 6.6vw, 8rem);
+}
+
+.catalog-side {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  height: 100%;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(18, 18, 15, 0.62);
+  backdrop-filter: blur(6px);
+  transition: transform 0.45s var(--ease), border-color 0.3s, background 0.3s;
+}
+
+.tile:hover {
+  border-color: rgba(215, 237, 112, 0.6);
+  background: rgba(215, 237, 112, 0.05);
+  transform: translateY(-4px);
+}
+
+.tile-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 22.5%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.5s var(--ease);
+}
+
+.tile:hover .tile-icon {
+  transform: scale(1.07) rotate(-3deg);
+}
+
+.tile-body {
+  display: grid;
+  gap: 4px;
+  padding-right: 56px;
+}
+
+.tile-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.tile-cat {
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tile-desc {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.tile-price {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+}
+
+.tile-price.paid {
+  border-color: rgba(215, 237, 112, 0.6);
+  color: var(--lime);
+}
+
+.catalog-note {
+  margin-top: 28px;
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1099px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .catalog-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 679px) {
+  .catalog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -26,6 +26,7 @@ npm run dev        # http://localhost:3000
 | `npm run lint`        | ESLint                                                      |
 | `npm run typecheck`   | Comprobación de tipos                                       |
 | `npm run github:sync` | Actualiza `content/github.json` con los datos de GitHub     |
+| `npm run store:sync`  | Actualiza `content/appstore.json` con tu perfil de Apple    |
 
 Variable opcional: `NEXT_PUBLIC_SITE_URL` cambia el dominio usado en el sitemap y en los
 metadatos (por defecto `https://elduverx.com`).
@@ -61,14 +62,18 @@ components/
 content/           Datos editables (ver abajo).
 scripts/           github-snapshot.mjs
 styles/            CSS por área; index.css fija el orden.
-public/apps/       Iconos y capturas de las apps.
+public/apps/       Iconos y capturas de las apps destacadas.
+public/store/      Iconos de todo el catálogo de la App Store.
+public/cv/         Currículum en PDF (ES y EN).
 ```
 
 ## Cómo actualizar el contenido
 
 | Quiero cambiar…                    | Archivo               |
 | ---------------------------------- | --------------------- |
-| Una app de la App Store            | `content/apps.ts`     |
+| Las apps del pase con el iPhone 3D | `content/apps.ts`     |
+| El catálogo de la App Store        | `content/store.ts`    |
+| El CV (fecha y archivos)           | `content/cv.ts`       |
 | Proyectos destacados               | `content/projects.ts` |
 | Webs de la etapa «Antes»           | `content/web.ts`      |
 | Repos de «Código abierto»          | `content/code.ts`     |
@@ -77,6 +82,25 @@ public/apps/       Iconos y capturas de las apps.
 
 Una app nueva necesita su icono en `public/apps/` y los dos colores de `screen`: con ellos
 se dibuja su pantalla de inicio en el iPhone 3D.
+
+### Catálogo de la App Store
+
+Precio, fecha y enlace de cada app vienen de la API pública de Apple y se guardan en
+`content/appstore.json`. Los textos y los iconos están en `content/store.ts` e
+`public/store/`. Cuando publiques una app nueva:
+
+```bash
+npm run store:sync     # avisa de las apps que aún no tienen ficha en store.ts
+```
+
+Añade su entrada en `content/store.ts` (con su id de la App Store) y su icono en
+`public/store/`.
+
+### CV
+
+Los PDF están en `public/cv/` (`Duverney-Muriel-CV-ES.pdf` y `-EN.pdf`). Para actualizarlos,
+sustituye los archivos con el mismo nombre y cambia `cvUpdated` en `content/cv.ts`.
+El peso que se muestra se calcula solo al compilar.
 
 ### Gráfico «repos por año»
 

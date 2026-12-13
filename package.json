@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "github:sync": "node scripts/github-snapshot.mjs"
+    "github:sync": "node scripts/github-snapshot.mjs",
+    "store:sync": "node scripts/appstore-snapshot.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

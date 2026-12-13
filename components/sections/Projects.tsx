@@ -9,7 +9,7 @@ export function Projects() {
       <div className="projects-head">
         <div>
           <p className="chapter" data-reveal>
-            <span>04</span> Más allá del teléfono
+            <span>05</span> Más allá del teléfono
           </p>
           <h2 className="display" data-lines>
             <Line>Cada idea</Line>
