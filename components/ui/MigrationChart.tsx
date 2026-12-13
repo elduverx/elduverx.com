@@ -1,10 +1,32 @@
-import { formatDate, github } from "@/content/github";
+import { github } from "@/content/github";
+import { formatDate, type L, type Lang } from "@/lib/i18n";
+
+const copy: L<{
+  aria: (rows: string) => string;
+  row: (year: number, web: number, swift: number) => string;
+  first: string;
+  total: (n: number, since: string) => string;
+}> = {
+  es: {
+    aria: (rows) => `Repositorios públicos por año: ${rows}.`,
+    row: (year, web, swift) => `${year}, ${web} web y ${swift} Swift`,
+    first: "mi primer repositorio en Swift",
+    total: (n, since) => `${n} repos públicos creados desde ${since}`,
+  },
+  en: {
+    aria: (rows) => `Public repositories per year: ${rows}.`,
+    row: (year, web, swift) => `${year}, ${web} web and ${swift} Swift`,
+    first: "my first Swift repository",
+    total: (n, since) => `${n} public repos created since ${since}`,
+  },
+};
 
 /**
  * Un cuadrado por repositorio público propio, agrupados por año de creación.
  * Los datos salen de content/github.json (npm run github:sync).
  */
-export function MigrationChart() {
+export function MigrationChart({ lang }: { lang: Lang }) {
+  const t = copy[lang];
   const total = github.years.reduce((sum, row) => sum + row.web + row.swift + row.other, 0);
   const rows = Math.max(...github.years.map((row) => row.web + row.swift + row.other));
 
@@ -13,9 +35,7 @@ export function MigrationChart() {
       className="chart"
       data-chart
       style={{ "--rows": rows } as React.CSSProperties}
-      aria-label={`Repositorios públicos por año: ${github.years
-        .map((row) => `${row.year}, ${row.web} web y ${row.swift} Swift`)
-        .join("; ")}.`}
+      aria-label={t.aria(github.years.map((row) => t.row(row.year, row.web, row.swift)).join("; "))}
     >
       <div className="chart-cols" aria-hidden="true">
         {github.years.map((row) => (
@@ -46,10 +66,10 @@ export function MigrationChart() {
           </span>
         </span>
         <span className="chart-note" data-chart-note>
-          <b>{formatDate(github.firstSwift.date)}</b> · mi primer repositorio en Swift
+          <b>{formatDate(github.firstSwift.date, lang)}</b> · {t.first}
         </span>
         <span className="chart-source">
-          {total} repos públicos creados desde {github.since} ·{" "}
+          {t.total(total, github.since)} ·{" "}
           <a href="https://github.com/elduverx" target="_blank" rel="noreferrer">
             github.com/elduverx
           </a>

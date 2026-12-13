@@ -16,7 +16,7 @@ interface LegalPageProps {
 export function LegalPage({ title, meta, children }: LegalPageProps) {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader lang="es" />
       <main className="legal">
         <Link className="text-link legal-back" href="/">
           <ArrowLeft size={15} aria-hidden="true" /> Volver al inicio
@@ -27,7 +27,7 @@ export function LegalPage({ title, meta, children }: LegalPageProps) {
 
         <div className="legal-body">{children}</div>
       </main>
-      <SiteFooter />
+      <SiteFooter lang="es" />
     </>
   );
 }

@@ -20,17 +20,3 @@ export const github = {
     { url: string; language: string; created: string; pushed: string }
   >,
 };
-
-const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-
-/** "2022-12-12" → "dic 2022" */
-export function formatMonthYear(iso: string): string {
-  const [year, month] = iso.split("-").map(Number);
-  return `${MONTHS[month - 1]} ${year}`;
-}
-
-/** "2022-12-12" → "12 dic 2022" */
-export function formatDate(iso: string): string {
-  const [year, month, day] = iso.split("-").map(Number);
-  return `${day} ${MONTHS[month - 1]} ${year}`;
-}

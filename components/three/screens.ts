@@ -1,6 +1,9 @@
 import * as THREE from "three";
 
 import type { AppEntry } from "@/content/apps";
+import type { L, Lang } from "@/lib/i18n";
+
+const storeLabel: L = { es: "Ver en App Store", en: "View on the App Store" };
 
 const W = 640;
 const H = 1383; // misma proporción que la pantalla del iPhone 3D
@@ -24,7 +27,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath();
 }
 
-function drawScreen(app: AppEntry, icon: HTMLImageElement, font: string): HTMLCanvasElement {
+function drawScreen(app: AppEntry, icon: HTMLImageElement, font: string, lang: Lang): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -86,7 +89,7 @@ function drawScreen(app: AppEntry, icon: HTMLImageElement, font: string): HTMLCa
   ctx.fillText(app.title, cx, 905);
   ctx.globalAlpha = 0.62;
   ctx.font = `500 25px ${font}`;
-  ctx.fillText(app.category.split("·")[0].trim().toUpperCase(), cx, 972);
+  ctx.fillText(app.category[lang].split("·")[0].trim().toUpperCase(), cx, 972);
   ctx.globalAlpha = 1;
 
   // Botón "App Store"
@@ -98,7 +101,7 @@ function drawScreen(app: AppEntry, icon: HTMLImageElement, font: string): HTMLCa
   ctx.stroke();
   ctx.fillStyle = "#fff";
   ctx.font = `600 28px ${font}`;
-  ctx.fillText("Ver en App Store", cx, 1168);
+  ctx.fillText(storeLabel[lang], cx, 1168);
 
   // Indicador de inicio
   roundRect(ctx, cx - 100, 1340, 200, 10, 5);
@@ -110,12 +113,12 @@ function drawScreen(app: AppEntry, icon: HTMLImageElement, font: string): HTMLCa
 }
 
 /** Una textura por app: su pantalla de inicio con el icono real. */
-export async function makeScreens(apps: AppEntry[]): Promise<THREE.CanvasTexture[]> {
+export async function makeScreens(apps: AppEntry[], lang: Lang): Promise<THREE.CanvasTexture[]> {
   const font = getComputedStyle(document.body).fontFamily || "system-ui, sans-serif";
   await document.fonts?.ready;
   const icons = await Promise.all(apps.map((app) => loadImage(app.image)));
   return apps.map((app, i) => {
-    const texture = new THREE.CanvasTexture(drawScreen(app, icons[i], font));
+    const texture = new THREE.CanvasTexture(drawScreen(app, icons[i], font, lang));
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 8;
     return texture;

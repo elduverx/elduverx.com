@@ -11,6 +11,12 @@ export const metadata: Metadata = {
   },
 };
 
+/** Estas páginas solo existen en español (las usan las fichas de la App Store). */
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{ lang: "es" }];
+}
+
 /** Fecha fija de la última revisión del texto (antes se calculaba con `new Date()`). */
 const lastUpdated = "12 de febrero de 2026";
 

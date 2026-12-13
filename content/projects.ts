@@ -1,7 +1,9 @@
+import type { L } from "@/lib/i18n";
+
 export interface Project {
   name: string;
   platform: string;
-  description: string;
+  description: L;
   image: string;
   /** Punto de la imagen que debe quedar visible al recortarla (CSS object-position). */
   focus: string;
@@ -13,7 +15,10 @@ export const projects: Project[] = [
   {
     name: "Tipson Audit",
     platform: "iPhone · iPad",
-    description: "Revisa contratos con IA: escanea o importa un PDF y entiende mejor sus cláusulas y riesgos.",
+    description: {
+      es: "Revisa contratos con IA: escanea o importa un PDF y entiende mejor sus cláusulas y riesgos.",
+      en: "Review contracts with AI: scan or import a PDF and better understand its clauses and risks.",
+    },
     image: "/apps/tipson-audit.jpg",
     focus: "78% 50%",
     technologies: ["SwiftUI", "VisionKit", "PDFKit", "StoreKit 2"],
@@ -21,7 +26,10 @@ export const projects: Project[] = [
   {
     name: "NOVA RIFT",
     platform: "Apple Vision Pro",
-    description: "Combate espacial inmersivo con naves 3D, portales y control por gestos.",
+    description: {
+      es: "Combate espacial inmersivo con naves 3D, portales y control por gestos.",
+      en: "Immersive space combat with 3D ships, portals and gesture control.",
+    },
     image: "/apps/nova-rift.jpg",
     focus: "62% 50%",
     technologies: ["visionOS", "RealityKit", "ARKit", "Metal"],
@@ -29,7 +37,10 @@ export const projects: Project[] = [
   {
     name: "Horda Neón",
     platform: "iPhone · iPad · Mac · Apple TV · Watch",
-    description: "Un roguelite de acción con un núcleo de juego compartido entre plataformas Apple.",
+    description: {
+      es: "Un roguelite de acción con un núcleo de juego compartido entre plataformas Apple.",
+      en: "An action roguelite with a game core shared across Apple platforms.",
+    },
     image: "/apps/horda-neon.jpg",
     focus: "50% 50%",
     technologies: ["Swift", "SpriteKit", "GameController", "watchOS"],

@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   },
 };
 
+/** Estas páginas solo existen en español (las usan las fichas de la App Store). */
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{ lang: "es" }];
+}
+
 const features = [
   "Crear categorías personalizadas (Casa, Trabajo, Gym, Compras, etc.).",
   "Crear listas dentro de cada categoría para organizarte mejor.",

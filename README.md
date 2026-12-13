@@ -31,6 +31,22 @@ npm run dev        # http://localhost:3000
 Variable opcional: `NEXT_PUBLIC_SITE_URL` cambia el dominio usado en el sitemap y en los
 metadatos (por defecto `https://elduverx.com`).
 
+## Idiomas
+
+La web existe en español (`/`) y en inglés (`/en`), con un selector ES | EN junto al botón
+«Hablemos». Cada idioma es una ruta real con su `<html lang>`, su metadato Open Graph y sus
+`hreflang`, así que se indexa por separado.
+
+- Los textos de cada sección viven en un objeto `copy` al principio de su componente, con
+  `es` y `en` juntos; TypeScript falla si falta uno.
+- Los datos (apps, webs, proyectos, repos) llevan sus campos de texto como `{ es, en }`.
+- `lib/i18n.ts` tiene los helpers (`Lang`, `L<T>`, fechas por idioma).
+- Las páginas legales y de soporte (`/privacy`, `/privacy-policy`, `/teleprompter`) solo
+  existen en español, porque las usan las fichas de la App Store.
+
+Internamente todo cuelga de `app/[lang]/`; `next.config.mjs` reescribe `/` a `/es` para que el
+español no lleve prefijo.
+
 ## Cómo funciona
 
 El HTML se renderiza completo en el servidor (indexable y legible sin JavaScript). Dos
@@ -49,11 +65,12 @@ WebGL, la web sigue funcionando sin la escena.
 ## Estructura
 
 ```
-app/               Rutas. page.tsx compone la portada; layout.tsx carga fuentes y metadatos.
+app/[lang]/        Rutas por idioma. page.tsx compone la portada; layout.tsx carga fuentes y metadatos.
   privacy/         Privacidad de Organizate (URL usada en la App Store).
   privacy-policy/  Privacidad general del sitio.
   teleprompter/    Soporte y App Review de Teleprompter.
-  icon.tsx, apple-icon.tsx, opengraph-image.tsx   Imágenes generadas con next/og.
+  opengraph-image.tsx   Imagen Open Graph de cada idioma (next/og).
+app/icon.tsx, apple-icon.tsx   Iconos generados con next/og.
 components/
   sections/        Un capítulo de la portada por archivo.
   three/           Escena: partículas, iPhone, pantallas de las apps.

@@ -335,3 +335,53 @@ html.js .loader {
   letter-spacing: 0.04em;
   opacity: 0.6;
 }
+
+/* --- Selector de idioma -------------------------------------------------- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 10, 9, 0.45);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.lang-switch a {
+  padding: 0.55em 0.95em;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: background 0.3s, color 0.3s;
+}
+
+.lang-switch a:hover {
+  color: var(--fg);
+}
+
+.lang-switch a.on {
+  background: var(--lime);
+  color: #0a0a09;
+}
+
+@media (max-width: 480px) {
+  .header-right {
+    gap: 6px;
+  }
+
+  .lang-switch a {
+    padding: 0.5em 0.7em;
+  }
+
+  .header-cta {
+    padding: 0.6em 0.9em;
+    font-size: 0.78rem;
+  }
+}

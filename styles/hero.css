@@ -146,3 +146,14 @@
 .hero-count:hover {
   border-color: var(--lime);
 }
+
+/* "Today I make" es más largo que "Hoy hago": se reduce para que quepa. */
+.hero[data-lang="en"] .hero-main {
+  font-size: clamp(3.8rem, min(9.6vw, 17.5vh), 11.5rem);
+}
+
+@media (max-width: 899px) {
+  .hero[data-lang="en"] .hero-main {
+    font-size: clamp(2.8rem, 12.4vw, 6.2rem);
+  }
+}

@@ -1,10 +1,28 @@
 import { Download } from "lucide-react";
 
-import { cvFiles, cvUpdated } from "@/content/cv";
+import { cvFor, cvUpdated } from "@/content/cv";
+import type { L, Lang } from "@/lib/i18n";
 
-/** Descarga del CV en español e inglés. `card` lleva título; `inline` solo los botones. */
-export function CvDownload({ variant = "card" }: { variant?: "card" | "inline" }) {
-  const buttons = cvFiles.map((file, i) => (
+const copy: L<{ aria: string; kicker: string; title: string; note: (date: string) => string }> = {
+  es: {
+    aria: "Descargar currículum",
+    kicker: "Currículum",
+    title: "Descarga mi CV",
+    note: (date) => `Actualizado en ${date} · en español y en inglés`,
+  },
+  en: {
+    aria: "Download résumé",
+    kicker: "Résumé",
+    title: "Download my CV",
+    note: (date) => `Updated ${date} · in English and Spanish`,
+  },
+};
+
+/** Descarga del CV. `card` lleva título; `inline` solo los botones. El del idioma actual va primero. */
+export function CvDownload({ lang, variant = "card" }: { lang: Lang; variant?: "card" | "inline" }) {
+  const t = copy[lang];
+
+  const buttons = cvFor(lang).map((file, i) => (
     <a
       key={file.lang}
       className={`btn ${i === 0 ? "btn-lime" : "btn-ghost"}`}
@@ -14,7 +32,7 @@ export function CvDownload({ variant = "card" }: { variant?: "card" | "inline" }
       data-magnetic
     >
       <Download size={16} aria-hidden="true" />
-      CV en {file.label}
+      {file.label[lang]}
       <span className="cv-size">PDF · {file.size}</span>
     </a>
   ));
@@ -22,11 +40,11 @@ export function CvDownload({ variant = "card" }: { variant?: "card" | "inline" }
   if (variant === "inline") return <>{buttons}</>;
 
   return (
-    <aside className="cv-card" aria-label="Descargar currículum" data-reveal>
+    <aside className="cv-card" aria-label={t.aria} data-reveal>
       <div>
-        <p className="cv-kicker">Currículum</p>
-        <h3 className="cv-title">Descarga mi CV</h3>
-        <p className="cv-note">Actualizado en {cvUpdated} · en español y en inglés</p>
+        <p className="cv-kicker">{t.kicker}</p>
+        <h3 className="cv-title">{t.title}</h3>
+        <p className="cv-note">{t.note(cvUpdated[lang])}</p>
       </div>
       <div className="cv-actions">{buttons}</div>
     </aside>

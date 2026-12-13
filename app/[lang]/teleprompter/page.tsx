@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   },
 };
 
+/** Estas páginas solo existen en español (las usan las fichas de la App Store). */
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{ lang: "es" }];
+}
+
 const permissions = [
   {
     name: "Micrófono",

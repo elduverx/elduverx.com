@@ -2,12 +2,25 @@ import { ImageResponse } from "next/og";
 
 import { brandColors } from "@/lib/brand-image";
 import { site } from "@/content/site";
+import { defaultLang, isLang, langs, type L } from "@/lib/i18n";
 
-export const alt = site.siteName;
+export const alt = site.name;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export function generateStaticParams() {
+  return langs.map((lang) => ({ lang }));
+}
+
+const lines: L<[string, string]> = {
+  es: ["Empecé en la web.", "Hoy hago apps."],
+  en: ["I started on the web.", "Today I make apps."],
+};
+
+export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
+  const raw = (await params).lang;
+  const lang = isLang(raw) ? raw : defaultLang;
+
   return new ImageResponse(
     (
       <div
@@ -43,9 +56,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.02, letterSpacing: -4 }}>
-            Empecé en la web.
-          </div>
+          <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.02, letterSpacing: -4 }}>{lines[lang][0]}</div>
           <div
             style={{
               fontSize: 96,
@@ -55,7 +66,7 @@ export default function OpengraphImage() {
               color: brandColors.lime,
             }}
           >
-            Hoy hago apps.
+            {lines[lang][1]}
           </div>
         </div>
 
