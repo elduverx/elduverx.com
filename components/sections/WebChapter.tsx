@@ -17,9 +17,9 @@ export function WebChapter() {
           </Line>
         </h2>
         <p className="lede" data-reveal>
-          Mi primer oficio fueron las páginas web: sitios para negocios reales, de la estética a la
-          construcción y la energía. Next.js y TypeScript para que fueran rápidos; GSAP y Three.js
-          cuando pedían más emoción.
+          Mi primer oficio fueron las páginas web: sitios para negocios reales, de la abogacía y la
+          estética al transporte y la construcción. Hechos con Next.js para que carguen rápido y se
+          encuentren en Google. Y al final de la lista, la web de mi estudio de apps.
         </p>
       </div>
 
@@ -34,7 +34,7 @@ export function WebChapter() {
               </span>
               <span className="row-meta">
                 <span className="row-domain">{project.domain}</span>
-                <span className="row-stack">{project.stack.join(" · ")}</span>
+                <span className="row-stack">{[project.sector, ...project.stack].join(" · ")}</span>
               </span>
               <ArrowUpRight className="row-arrow" size={22} aria-hidden="true" />
             </a>

@@ -21,7 +21,7 @@ type PoseName = "hero" | "web" | "leap" | "apps" | "hidden" | "contact";
 const POSES: Record<"desktop" | "mobile", Record<PoseName, ScenePose>> = {
   desktop: {
     hero: { x: 0.24, y: 0, scale: 1, alpha: 1 },
-    web: { x: -0.2, y: -0.1, scale: 1, alpha: 0.42 },
+    web: { x: -0.2, y: -0.1, scale: 1, alpha: 0.3 },
     leap: { x: 0.25, y: 0.02, scale: 1.05, alpha: 0.9 },
     apps: { x: 0.24, y: 0, scale: 1, alpha: 0.4 },
     hidden: { x: 0, y: 0.75, scale: 1, alpha: 0.09 },

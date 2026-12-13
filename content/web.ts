@@ -1,60 +1,86 @@
 export interface WebProject {
   name: string;
   domain: string;
+  sector: string;
   description: string;
   stack: string[];
 }
 
-const base = ["Next.js", "TypeScript", "Tailwind", "GSAP"];
+const next = ["Next.js"];
 
-/** Webs en producción (las que siguen online). */
+/**
+ * Webs en producción, elegidas entre los proyectos desplegados en Vercel.
+ * Descripciones y sectores salen de los propios sitios (comprobados el 13 dic 2026).
+ */
 export const webProjects: WebProject[] = [
   {
-    name: "Diva Estética",
-    domain: "divaestetica.es",
-    description: "Web corporativa de estética con identidad visual cuidada y recorrido comercial optimizado.",
-    stack: base,
+    name: "Comforta",
+    domain: "comforta.es",
+    sector: "Transporte",
+    description: "Traslados privados premium en España: reserva con precio cerrado, recogida en aeropuerto y rutas intercity.",
+    stack: next,
+  },
+  {
+    name: "Tapicería Guerrero",
+    domain: "rololan.vercel.app",
+    sector: "Tapicería",
+    description: "Tapicería premium para barcos, coches y toldos: confección a medida y presupuestos por WhatsApp.",
+    stack: next,
+  },
+  {
+    name: "Hot Tattoo",
+    domain: "hottattoo.es",
+    sector: "Tatuajes",
+    description: "Estudio de tatuajes en Benetússer con reserva de cita para diseños personalizados.",
+    stack: next,
+  },
+  {
+    name: "PV Abogadas",
+    domain: "pvabogadas.es",
+    sector: "Abogacía",
+    description: "Despacho de abogadas de extranjería, laboral y familia, con reserva de cita online.",
+    stack: next,
   },
   {
     name: "Hormigones Valencia",
     domain: "hormigonesvalencia.es",
-    description: "Web corporativa para una empresa de hormigones, pensada para posicionamiento local y captación.",
-    stack: base,
+    sector: "Construcción",
+    description: "Hormigón pulido, impreso y muros de contención, con presupuesto gratuito en 24 horas.",
+    stack: next,
   },
   {
-    name: "Cubiertas Industriales Valencia",
-    domain: "cubiertasindustrialesvalencia.com",
-    description: "Web industrial orientada a generar solicitudes comerciales y a mostrar casos de trabajo.",
-    stack: base,
+    name: "Angie Nails",
+    domain: "angienails.es",
+    sector: "Tienda online",
+    description: "Tienda de material profesional de manicura con catálogo completo y envío rápido.",
+    stack: next,
   },
   {
-    name: "Comforta",
-    domain: "comforta.es",
-    description: "Página de marca y servicios para comunicar valor y aumentar los contactos cualificados.",
-    stack: base,
+    name: "MiVet Online",
+    domain: "mivet-seven.vercel.app",
+    sector: "Veterinaria",
+    description: "Consultas veterinarias por videollamada para atender a tu mascota sin salir de casa.",
+    stack: next,
   },
   {
-    name: "Solar Energy",
-    domain: "solarenergy.app",
-    description: "Landing de energía solar con mensaje directo, estructura responsive y objetivo comercial.",
-    stack: base,
+    name: "Diva Estética",
+    domain: "divaestetica.es",
+    sector: "Estética",
+    description: "Clínica de estética avanzada en Valencia: botox, ácido hialurónico y rejuvenecimiento facial.",
+    stack: next,
   },
   {
-    name: "Scrum Growth",
-    domain: "scrumgrowth.com",
-    description: "Sitio de consultoría de crecimiento con propuesta de valor clara y enfoque en conversión.",
-    stack: base,
+    name: "Cerrajería Benetússer",
+    domain: "cerrajerialuminiobenetusser.es",
+    sector: "Carpintería de aluminio",
+    description: "Ventanas, puertas, cerramientos, mamparas y persianas de aluminio a medida.",
+    stack: next,
   },
   {
-    name: "Gracia Masajes",
-    domain: "masajes-eight.vercel.app",
-    description: "Web profesional para un centro de estética, optimizada para captar clientes y reservas.",
-    stack: base,
-  },
-  {
-    name: "iPhone 15 Pro",
-    domain: "iphone-psi-two.vercel.app",
-    description: "Recreación premium de producto con animaciones 3D y una experiencia visual de alto impacto.",
-    stack: ["Next.js", "Three.js", "GSAP"],
+    name: "Swiftcraft",
+    domain: "ioscraft.app",
+    sector: "Estudio de apps iOS",
+    description: "La web de mi estudio de apps para iPhone, iPad, Apple Watch y Vision Pro: presupuesto cerrado, demo semanal y el código a nombre del cliente.",
+    stack: [],
   },
 ];
