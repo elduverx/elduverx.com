@@ -17,7 +17,7 @@ export interface CvFile {
 const kb = (file: string) => `${Math.round(statSync(join(process.cwd(), "public", file)).size / 1024)} KB`;
 
 /** Fecha en que se generó el CV de public/cv (cámbiala al sustituir los PDF). */
-export const cvUpdated: L = { es: "dic 2026", en: "Dec 2026" };
+export const cvUpdated: L = { es: "ene 2027", en: "Jan 2027" };
 
 export const cvFiles: CvFile[] = [
   {
