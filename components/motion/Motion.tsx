@@ -31,7 +31,7 @@ const POSES: Record<"desktop" | "mobile", Record<PoseName, ScenePose>> = {
     hero: { x: 0, y: 0.27, scale: 0.9, alpha: 0.32 },
     web: { x: 0, y: 0.25, scale: 1, alpha: 0.16 },
     leap: { x: 0, y: 0.2, scale: 1, alpha: 0.38 },
-    apps: { x: 0, y: 0.17, scale: 1, alpha: 0.4 },
+    apps: { x: 0, y: 0.185, scale: 0.94, alpha: 0.4 },
     hidden: { x: 0, y: 0.75, scale: 1, alpha: 0.07 },
     contact: { x: 0, y: 0.12, scale: 1.25, alpha: 0.2 },
   },

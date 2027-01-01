@@ -17,7 +17,7 @@ const OUT = new URL("../content/github.json", import.meta.url);
 const WEB = new Set(["JavaScript", "TypeScript", "HTML", "CSS", "SCSS", "Liquid"]);
 
 // Repos que la web enseña con detalle (ver content/code.ts).
-const FEATURED = ["ihostal", "comfortaapp", "ArtAcademy", "hazte-viral", "teleprompter"];
+const FEATURED = ["XCStringAI", "ihostal", "comfortaapp", "ArtAcademy", "hazte-viral", "teleprompter"];
 
 async function api(path) {
   const res = await fetch(`https://api.github.com${path}`, {

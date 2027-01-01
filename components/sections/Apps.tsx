@@ -38,7 +38,7 @@ export function Apps({ lang }: { lang: Lang }) {
 
       <div className="apps-panels">
         {apps.map((app, i) => (
-          <article className="app-panel" data-app-panel data-glow={app.screen.glow} key={app.id}>
+          <article className="app-panel" data-app-panel data-glow={app.glow} key={app.id}>
             <p className="app-index">
               {String(i + 1).padStart(2, "0")} · {app.category[lang]}
             </p>

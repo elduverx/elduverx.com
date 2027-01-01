@@ -5,7 +5,6 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 import { apps } from "@/content/apps";
-import type { Lang } from "@/lib/i18n";
 import { sceneState } from "@/lib/scene-state";
 import { createParticles } from "./particles";
 import { createPhone } from "./phone";
@@ -17,7 +16,7 @@ const CAMERA_Z = 9;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-export default function Stage({ lang }: { lang: Lang }) {
+export default function Stage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -151,7 +150,7 @@ export default function Stage({ lang }: { lang: Lang }) {
     document.addEventListener("visibilitychange", onVisibility);
     renderer.setAnimationLoop(tick);
 
-    makeScreens(apps, lang)
+    makeScreens(apps)
       .then((screens) => {
         if (disposed) {
           screens.forEach((texture) => texture.dispose());
@@ -182,7 +181,6 @@ export default function Stage({ lang }: { lang: Lang }) {
       pmrem.dispose();
       renderer.dispose();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- la escena se crea una vez; el idioma no cambia en la página
   }, []);
 
   return <canvas ref={canvasRef} className="stage-canvas" />;

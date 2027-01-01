@@ -40,6 +40,60 @@ const cat = {
  * (precio, fecha, enlace) vienen de content/appstore.json (`npm run store:sync`).
  */
 const curated: Record<string, Curated> = {
+  "6839644517": {
+    name: "SetPoint",
+    category: cat.sports,
+    description: {
+      es: "Marcador de pádel y tenis en la muñeca: suma cada punto desde el Apple Watch y guarda el partido en Salud.",
+      en: "Padel and tennis scores on your wrist: add every point from Apple Watch and save the match in Health.",
+    },
+    icon: "/store/setpoint.jpg",
+  },
+  "6810409689": {
+    name: "Tipson: Revisar Contratos IA",
+    category: cat.business,
+    description: {
+      es: "Escanea un contrato y la IA te explica en palabras sencillas qué cláusulas te perjudican.",
+      en: "Scan a contract and AI explains in plain words which clauses work against you.",
+    },
+    icon: "/store/tipson-contratos.jpg",
+  },
+  "6851377145": {
+    name: "PulseBlock",
+    category: cat.productivity,
+    description: {
+      es: "Convierte tu rutina en una cadena de alarmas que te lleva de un paso al siguiente.",
+      en: "Turns your routine into a chain of alarms that moves you from one step to the next.",
+    },
+    icon: "/store/pulseblock.jpg",
+  },
+  "6850402820": {
+    name: "Corona de Ceniza",
+    category: cat.games,
+    description: {
+      es: "Rol y acción en mazmorras que cambian en cada partida, sin anuncios ni conexión.",
+      en: "An action RPG in dungeons that change every run, with no ads and fully offline.",
+    },
+    icon: "/store/corona-de-ceniza.jpg",
+  },
+  "6850410592": {
+    name: "Blodizio",
+    category: cat.games,
+    description: {
+      es: "Batallas de trompos en 3D: lanza con un gesto en el iPhone o con un tirón de muñeca en el Apple Watch.",
+      en: "3D spinning-top battles: launch with a gesture on iPhone or a flick of the wrist on Apple Watch.",
+    },
+    icon: "/store/blodizio.jpg",
+  },
+  "6839537361": {
+    name: "NOVA RIFT",
+    category: cat.games,
+    description: {
+      es: "Combate espacial para Apple Vision Pro: un portal se abre en tu salón y pilotas 8 naves en 3D.",
+      en: "Space combat for Apple Vision Pro: a portal opens in your living room and you pilot 8 ships in 3D.",
+    },
+    icon: "/store/nova-rift.jpg",
+  },
   "6843786123": {
     name: "Backswing",
     category: cat.sports,
@@ -92,7 +146,7 @@ const curated: Record<string, Curated> = {
       es: "Partes de trabajo para obras y reformas: fotos, notas, firma y PDF en menos de dos minutos.",
       en: "Job reports for construction and renovation: photos, notes, signature and PDF in under two minutes.",
     },
-    icon: "/store/obraproof.jpg",
+    icon: "/store/obraproof-2.jpg",
   },
   "6840515457": {
     name: "Mover Scan",
@@ -149,13 +203,13 @@ const curated: Record<string, Curated> = {
     icon: "/store/duvitricky.jpg",
   },
   "6761272248": {
-    name: "Kova Fit",
+    name: "Plinto",
     category: cat.health,
     description: {
       es: "Entrenamiento de fuerza para iPhone y Apple Watch, con un agente de IA que crea tus rutinas.",
       en: "Strength training for iPhone and Apple Watch, with an AI agent that builds your routines.",
     },
-    icon: "/store/kova-fit.jpg",
+    icon: "/store/plinto.jpg",
   },
   "6759988380": {
     name: "Duvy",

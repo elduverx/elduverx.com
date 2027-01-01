@@ -25,6 +25,15 @@ const entry = (name: string, title: string, description: L, tags: L<string[]>): 
 /** Repos públicos que merece la pena leer. */
 export const codeRepos: CodeRepo[] = [
   entry(
+    "XCStringAI",
+    "XCStringAI",
+    {
+      es: "Traduce y revisa los catálogos de textos de Xcode con los modelos de Apple, en el propio Mac: sin claves, sin coste y sin que el texto salga del equipo.",
+      en: "Translates and checks Xcode string catalogs with Apple's on-device models: no API keys, no cost and no text leaves your Mac.",
+    },
+    { es: ["Swift", "Foundation Models"], en: ["Swift", "Foundation Models"] },
+  ),
+  entry(
     "ihostal",
     "iHostal",
     {

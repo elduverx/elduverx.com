@@ -79,7 +79,7 @@ components/
 content/           Datos editables (ver abajo).
 scripts/           github-snapshot.mjs
 styles/            CSS por área; index.css fija el orden.
-public/apps/       Iconos y capturas de las apps destacadas.
+public/apps/       Capturas de las apps destacadas (screens/) e imágenes de los proyectos.
 public/store/      Iconos de todo el catálogo de la App Store.
 public/cv/         Currículum en PDF (ES y EN).
 ```
@@ -97,8 +97,8 @@ public/cv/         Currículum en PDF (ES y EN).
 | Herramientas de las marquesinas    | `content/skills.ts`   |
 | Correo, redes, ubicación, metadatos | `content/site.ts`    |
 
-Una app nueva necesita su icono en `public/apps/` y los dos colores de `screen`: con ellos
-se dibuja su pantalla de inicio en el iPhone 3D.
+Una app nueva necesita una captura real en `public/apps/screens/` (webp de 600 px de ancho, con la
+proporción del iPhone) y el color `glow` de la luz de fondo.
 
 ### Catálogo de la App Store
 

@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 import { projects } from "@/content/projects";
 import type { L, Lang } from "@/lib/i18n";
 import { Line } from "@/components/ui/Line";
 
-const copy: L<{ chapter: string; l1: string; l2: ReactNode; lede: string; alt: (name: string, platform: string) => string }> = {
+const copy: L<{ chapter: string; l1: string; l2: ReactNode; lede: string; open: string; alt: (name: string, platform: string) => string }> = {
   es: {
     chapter: "Más allá del teléfono",
     l1: "Cada idea",
@@ -15,6 +16,7 @@ const copy: L<{ chapter: string; l1: string; l2: ReactNode; lede: string; alt: (
       </>
     ),
     lede: "De revisar contratos a explorar galaxias: la plataforma y la tecnología responden a lo que necesita cada producto.",
+    open: "Ver en App Store",
     alt: (name, platform) => `${name}, proyecto para ${platform}`,
   },
   en: {
@@ -26,6 +28,7 @@ const copy: L<{ chapter: string; l1: string; l2: ReactNode; lede: string; alt: (
       </>
     ),
     lede: "From reviewing contracts to exploring galaxies: the platform and the technology answer to what each product needs.",
+    open: "View on the App Store",
     alt: (name, platform) => `${name}, project for ${platform}`,
   },
 };
@@ -74,6 +77,9 @@ export function Projects({ lang }: { lang: Lang }) {
                   <li key={tech}>{tech}</li>
                 ))}
               </ul>
+              <a className="text-link card-link" href={project.link} target="_blank" rel="noreferrer">
+                {t.open} <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
           </article>
         ))}

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2027-01-01",
   "profile": {
     "login": "elduverx",
     "bio": "Mobile and Web Developer!",
     "location": "Valencia, spain",
     "since": "2021",
-    "publicRepos": 114,
-    "ownRepos": 81,
+    "publicRepos": 117,
+    "ownRepos": 82,
     "hireable": true
   },
   "years": [
@@ -43,7 +43,7 @@
     {
       "year": 2026,
       "web": 5,
-      "swift": 5,
+      "swift": 6,
       "other": 0
     }
   ],
@@ -52,6 +52,12 @@
     "date": "2022-12-12"
   },
   "featured": {
+    "XCStringAI": {
+      "url": "https://github.com/elduverx/XCStringAI",
+      "language": "Swift",
+      "created": "2026-12-23",
+      "pushed": "2026-12-23"
+    },
     "ihostal": {
       "url": "https://github.com/elduverx/ihostal",
       "language": "Swift",

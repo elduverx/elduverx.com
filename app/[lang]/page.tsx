@@ -38,7 +38,7 @@ export default async function Home({ params }: { params: Params }) {
   return (
     <>
       <Loader />
-      <StageLoader lang={lang} />
+      <StageLoader />
       <SiteHeader lang={lang} />
       <main>
         <Hero lang={lang} />

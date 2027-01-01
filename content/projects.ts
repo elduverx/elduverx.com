@@ -8,20 +8,23 @@ export interface Project {
   /** Punto de la imagen que debe quedar visible al recortarla (CSS object-position). */
   focus: string;
   technologies: string[];
+  /** Ficha en la App Store. */
+  link: string;
 }
 
-/** Proyectos destacados (no siempre publicados en la App Store). */
+/** Proyectos destacados, los tres publicados en la App Store. */
 export const projects: Project[] = [
   {
-    name: "Tipson Audit",
+    name: "Tipson: Revisar Contratos IA",
     platform: "iPhone · iPad",
     description: {
       es: "Revisa contratos con IA: escanea o importa un PDF y entiende mejor sus cláusulas y riesgos.",
       en: "Review contracts with AI: scan or import a PDF and better understand its clauses and risks.",
     },
-    image: "/apps/tipson-audit.jpg",
-    focus: "78% 50%",
+    image: "/apps/tipson-contratos.jpg",
+    focus: "50% 30%",
     technologies: ["SwiftUI", "VisionKit", "PDFKit", "StoreKit 2"],
+    link: "https://apps.apple.com/es/app/tipson-revisar-contratos-ia/id6810409689",
   },
   {
     name: "NOVA RIFT",
@@ -33,6 +36,7 @@ export const projects: Project[] = [
     image: "/apps/nova-rift.jpg",
     focus: "62% 50%",
     technologies: ["visionOS", "RealityKit", "ARKit", "Metal"],
+    link: "https://apps.apple.com/es/app/nova-rift-brecha-espacial/id6839537361",
   },
   {
     name: "Horda Neón",
@@ -44,5 +48,6 @@ export const projects: Project[] = [
     image: "/apps/horda-neon.jpg",
     focus: "50% 50%",
     technologies: ["Swift", "SpriteKit", "GameController", "watchOS"],
+    link: "https://apps.apple.com/es/app/horde-ne%C3%B3n-survivor-roguelite/id6823958219",
   },
 ];
